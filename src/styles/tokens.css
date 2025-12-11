@@ -1,0 +1,132 @@
+/* ----------------------------------------------
+   🌱 EPIC DESIGN TOKENS — BRAND-DRIVEN SYSTEM
+   Only brand-* contains HSL values.
+   All semantic tokens reference brand or neutral.
+---------------------------------------------- */
+
+/* ---------- LIGHT THEME ---------- */
+:root {
+  /* ----- Brand Palette (Primary Greens) ----- */
+  --brand-50: 142 65% 97%;
+  --brand-100: 142 65% 94%;
+  --brand-200: 142 65% 85%;
+  --brand-300: 142 65% 70%;
+  --brand-400: 142 65% 55%;
+  --brand-500: 142 71% 45%; /* Primary */
+  --brand-600: 142 60% 38%;
+  --brand-700: 142 55% 30%;
+  --brand-800: 142 50% 22%;
+  --brand-900: 142 45% 16%;
+
+  /* ----- Neutral Palette (for text, headings, etc.) ----- */
+  --neutral-50: 0 0% 98%;
+  --neutral-100: 0 0% 96%;
+  --neutral-200: 0 0% 92%;
+  --neutral-300: 0 0% 85%;
+  --neutral-400: 0 0% 70%;
+  --neutral-500: 0 0% 55%;
+  --neutral-600: 0 0% 40%;
+  --neutral-700: 0 0% 25%;
+  --neutral-800: 0 0% 15%;
+  --neutral-900: 0 0% 5%; /* almost black */
+
+  /* ---------- Semantic Tokens ---------- */
+
+  /* App background */
+  --background: var(--brand-50);
+  --foreground: var(--neutral-900);
+
+  /* Cards */
+  --card: var(--brand-100);
+  --card-foreground: var(--neutral-900);
+
+  /* Popovers */
+  --popover: var(--brand-100);
+  --popover-foreground: var(--neutral-900);
+
+  /* Primary */
+  --primary: var(--brand-500);
+  --primary-foreground: var(--neutral-50);
+
+  /* Secondary */
+  --secondary: var(--brand-100);
+  --secondary-foreground: var(--neutral-800);
+
+  /* Muted */
+  --muted: var(--brand-100);
+  --muted-foreground: var(--neutral-600);
+
+  /* Accent */
+  --accent: var(--brand-300);
+  --accent-foreground: var(--neutral-900);
+
+  /* Destructive */
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 98%;
+
+  /* Borders, Inputs, Rings */
+  --border: var(--brand-200);
+  --input: var(--brand-100);
+  --ring: var(--brand-500);
+
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* ---------- Gradient Tokens ---------- */
+  --gradient-soft-green: linear-gradient(
+    to bottom right,
+    hsl(var(--brand-50)),
+    hsl(var(--brand-200))
+  );
+
+  --gradient-strong-green: linear-gradient(
+    135deg,
+    hsl(var(--brand-400)),
+    hsl(var(--brand-500)),
+    hsl(var(--brand-700))
+  );
+}
+
+
+/* ---------- DARK THEME ---------- */
+.dark {
+  --background: var(--brand-900);
+  --foreground: var(--neutral-50);
+
+  --card: var(--brand-800);
+  --card-foreground: var(--neutral-50);
+
+  --popover: var(--brand-800);
+  --popover-foreground: var(--neutral-50);
+
+  --primary: var(--brand-500);
+  --primary-foreground: var(--neutral-50);
+
+  --secondary: var(--brand-700);
+  --secondary-foreground: var(--neutral-50);
+
+  --muted: var(--brand-700);
+  --muted-foreground: var(--neutral-300);
+
+  --accent: var(--brand-500);
+
+  --destructive: 0 60% 45%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: var(--brand-700);
+  --input: var(--brand-800);
+  --ring: var(--primary);
+
+  --gradient-soft-green: linear-gradient(
+    to bottom right,
+    hsl(var(--brand-800)),
+    hsl(var(--brand-700))
+  );
+
+  --gradient-strong-green: linear-gradient(
+    135deg,
+    hsl(var(--brand-500)),
+    hsl(var(--brand-700)),
+    hsl(var(--brand-900))
+  );
+}

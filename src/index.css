@@ -1,0 +1,8 @@
+/* Must be at the very top */
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/components.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
