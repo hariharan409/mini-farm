@@ -2,17 +2,21 @@ import { showToast } from "@/store/slices/toast.slice";
 import { useForm } from "react-hook-form";
 import { CropService } from "../services/crop.service";
 import { useAppDispatch } from "@/hooks/redux";
+import { Crop } from "../types/crop.type";
 
 
 const useCropAdd = () => {
     const dispatch = useAppDispatch();
-    const { register, handleSubmit, reset, formState: { errors }} = useForm<{ name: string }>({
-        defaultValues: { name: "" },
+    const { register, handleSubmit, reset, setValue, formState: { errors }} = useForm<Crop>({
+        defaultValues: { name: "", thumbnail: "" }
     });
 
-    const handleAddCrop = async (data: { name: string }) => {
+    const handleAddCrop = async (data: Crop) => {
        try {
-            await CropService.addCrop(data.name);
+            await CropService.addCrop({
+                name: data.name,
+                thumbnail: data.thumbnail
+            });
             dispatch(showToast({type: "success", message: "Crop added successfully"}));
             reset();
        } catch (error: any) {
@@ -23,6 +27,7 @@ const useCropAdd = () => {
     return {
         register,
         handleSubmit,
+        setValue,
         errors,
         handleAddCrop
     }

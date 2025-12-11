@@ -24,7 +24,6 @@ const EpicImageUpload = ({
 
     const inputRef = useRef<HTMLInputElement | null>(null);
     const [localPreview, setLocalPreview] = useState<string | null>(preview);
-    const [loading, setLoading] = useState(false);
 
     const handleSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -34,14 +33,7 @@ const EpicImageUpload = ({
         if (mode === "standalone") {
             setLocalPreview(URL.createObjectURL(file));
         }
-
-        setLoading(true);
-
-        try {
-            await onSelect(file);
-        } finally {
-            setLoading(false);
-        }
+        await onSelect(file);
     };
 
     const triggerPicker = () => inputRef.current?.click();
@@ -85,25 +77,6 @@ const EpicImageUpload = ({
                     </div>
                 )}
             </div>
-
-            {/* Only standalone shows button */}
-            {mode === "standalone" && (
-                <EpicButton
-                    variant="primary"
-                    size="md"
-                    onClick={triggerPicker}
-                    className="w-fit"
-                >
-                    {loading ? (
-                        <div className="flex items-center gap-2">
-                            <Loader2 className="w-5 h-5 animate-spin" />
-                            Uploading...
-                        </div>
-                    ) : (
-                        label
-                    )}
-                </EpicButton>
-            )}
         </div>
     );
 };

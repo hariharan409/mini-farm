@@ -5,9 +5,10 @@ import { Crop } from "@/modules/crops/types/crop.type";
 const cropsCollection = collection(db, "crops");
 
 export const CropService = {
-    addCrop: async(name: string) => {
+    addCrop: async(crop: Crop) => {
         return await addDoc(cropsCollection, {
-            name,
+            name: crop.name,
+            thumbnail: crop.thumbnail,
             created_at: serverTimestamp(),
             images: [] // Initialize with an empty array
         });

@@ -1,10 +1,11 @@
 {
-  "name": "fts-external",
+  "name": "mini-farm",
   "private": true,
   "version": "0.0.48",
   "type": "module",
   "scripts": {
     "dev": "vite --mode dev",
+    "build:dev": "vite build --mode dev",
     "build:uat": "vite build --mode uat",
     "build:prod": "vite build --mode prod",
     "lint": "eslint .",
