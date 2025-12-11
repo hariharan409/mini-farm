@@ -9,6 +9,7 @@ export const CropService = {
         return await addDoc(cropsCollection, {
             name: crop.name,
             thumbnail: crop.thumbnail,
+            description: crop.description,
             created_at: serverTimestamp(),
             images: [] // Initialize with an empty array
         });
@@ -16,7 +17,11 @@ export const CropService = {
 
     getCrops: async(): Promise<Crop[]> => {
         const snapshot = await getDocs(cropsCollection);
-        return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() as Crop }));
+        return snapshot.docs.map(doc => ({ 
+            id: doc.id, 
+            ...doc.data() as Crop,
+            created_at: doc.data().created_at ? (doc.data().created_at as any).toDate() : null,
+        }));
     },
 
     getCropById: async(id: string): Promise<Crop | null> => {
@@ -27,7 +32,8 @@ export const CropService = {
 
         return {
             id: snapshot.id,
-            ...snapshot.data() as Crop
+            ...snapshot.data() as Crop,
+            created_at: snapshot.data().created_at ? (snapshot.data().created_at as any).toDate() : null,
         };
     },
 

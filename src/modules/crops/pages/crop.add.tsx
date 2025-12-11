@@ -22,9 +22,17 @@ const CropAdd = () => {
                         error={errors.name?.message} 
                     />
 
+                    <EpicInput
+                        label="Crop Description" 
+                        placeholder="Enter crop description" 
+                        {...register("description", { required: "Description is required" })}
+                        error={errors.description?.message} 
+                    />
+
                     <EpicImageUpload
                         className=" h-64 md:h-80"
-                        mode="standalone" 
+                        mode="standalone"
+                        label="Crop Thumbnail"
                         onSelect={async (file) => {
                            const base64 = await fileToBase64(file);
                            setValue("thumbnail", base64 as string, { shouldValidate: true });

@@ -3,6 +3,7 @@ import EpicButton from "@/components/epic/button/epic.button";
 import EpicImage from "@/components/epic/image/epic.image";
 import { cn } from "@/lib/utils";
 import { Loader2, Upload } from "lucide-react";
+import EpicHeading from "../text/epic.heading";
 
 interface EpicImageUploadProps {
     label?: string;
@@ -40,6 +41,12 @@ const EpicImageUpload = ({
 
     return (
         <div className={cn("flex flex-col gap-3", className)}>
+
+            {mode === "standalone" && (
+                <EpicHeading level={5} className="font-medium">
+                    {label}
+                </EpicHeading>
+            )}
 
             {/* Hidden input */}
             <input
