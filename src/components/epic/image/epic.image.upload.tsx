@@ -81,11 +81,7 @@ const EpicImageUpload = ({
                     // Tile mode or no preview
                     <div className="h-full min-h-40 bg-muted flex flex-col items-center justify-center">
                         <Upload className="w-8 h-8 text-muted-foreground" />
-                        {mode === "standalone" && (
-                            <p className="text-sm text-muted-foreground mt-1 capitalize">
-                                click to upload
-                            </p>
-                        )}
+                        <p className="text-sm text-muted-foreground mt-1 capitalize">click to upload</p>
                     </div>
                 )}
             </div>
