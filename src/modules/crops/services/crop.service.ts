@@ -37,9 +37,10 @@ export const CropService = {
         const docRef = doc(db, "crops", id);
         return firebaseRequest(
             getDoc(docRef).then(snapshot => {
+                if(!snapshot.exists()) return null;
                 const data = snapshot.data() as Crop;
                 return {
-                    id: data.id,
+                    id: snapshot.id,
                     ...data,
                     created_at: data.created_at ? (data.created_at as any).toDate() : null,
                 }
