@@ -69,11 +69,8 @@ export const theme = {
      * GRADIENTS
      * ----------------------------------- */
     backgroundImage: {
-      "primary-gradient":
-        "linear-gradient(135deg, hsl(var(--brand-500)), hsl(var(--brand-600)), hsl(var(--brand-800)))",
-
-      "soft-green":
-        "linear-gradient(to bottom right, hsl(var(--brand-50)), hsl(var(--brand-100)))",
+      "primary-gradient": "linear-gradient(135deg, hsl(var(--brand-500)), hsl(var(--brand-600)), hsl(var(--brand-800)))",
+      "soft-green": "linear-gradient(to bottom right, hsl(var(--brand-50)), hsl(var(--brand-100)))",
     },
 
     /* -----------------------------------

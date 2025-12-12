@@ -11,7 +11,7 @@ const Welcome = () => {
 
     return (
         <div className="space-y-3">
-            <EpicSectionIntro title="Welcome to Epic Farm" description="Choose a section to start exploring your farm." />
+            <EpicSectionIntro title="Welcome to Epic Farm" description="Quick access to main features" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {WELCOME_ITEMS.map((item, index) => (
                     <EpicCard
