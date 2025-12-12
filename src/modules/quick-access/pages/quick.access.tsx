@@ -19,7 +19,7 @@ const QuickAccess = () => {
                         variant="soft"
                         padding="none"
                         rounded="lg"
-                        className="overflow-hidden relative cursor-pointer"
+                        className="overflow-hidden relative cursor-pointer animate-softPulse"
                         onClick={() => navigate(item.link)}
                     >
                         <EpicImage src={item.imageUrl} alt={item.title} aspect="square" rounded="lg" />
