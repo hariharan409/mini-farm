@@ -40,7 +40,7 @@ export const CropService = {
                 if(!snapshot.exists()) return null;
                 const data = snapshot.data() as Crop;
                 return {
-                    id: data.id,
+                    id: snapshot.id,
                     ...data,
                     created_at: data.created_at ? (data.created_at as any).toDate() : null,
                 }
