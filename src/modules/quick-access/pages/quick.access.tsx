@@ -1,19 +1,19 @@
 import EpicCard from "@/components/epic/card/epic.card";
 import EpicHeading from "@/components/epic/text/epic.heading";
-import { WELCOME_ITEMS } from "@/modules/welcome/data/welcome.items";
+import { QUICK_ACCESS_ITEMS } from "@/modules/quick-access/data/quick.access.items";
 import useAppRouter from "@/hooks/use.app.router";
 import EpicImage from "@/components/epic/image/epic.image";
 import EpicMuted from "@/components/epic/text/epic.muted";
 import EpicSectionIntro from "@/components/epic/layout/epic.section.intro";
 
-const Welcome = () => {
+const QuickAccess = () => {
     const { navigate } = useAppRouter();
 
     return (
         <div className="space-y-3">
-            <EpicSectionIntro title="Welcome to Epic Farm" description="Choose a section to start exploring your farm." />
+            <EpicSectionIntro title="Quick Access" description="Get started by exploring the main features of MiniFarm." />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {WELCOME_ITEMS.map((item, index) => (
+                {QUICK_ACCESS_ITEMS.map((item, index) => (
                     <EpicCard
                         key={index}
                         variant="soft"
@@ -34,4 +34,4 @@ const Welcome = () => {
     );
 };
 
-export default Welcome;
+export default QuickAccess;
