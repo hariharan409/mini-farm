@@ -1,9 +1,9 @@
-import { useRef, useState } from "react";
-import EpicButton from "@/components/epic/button/epic.button";
+import { useRef, useState, useCallback } from "react";
 import EpicImage from "@/components/epic/image/epic.image";
 import { cn } from "@/lib/utils";
-import { Loader2, Upload } from "lucide-react";
-import EpicHeading from "../text/epic.heading";
+import { Image as ImageIcon } from "lucide-react";
+import EpicHeading from "@/components/epic/text/epic.heading";
+import EpicMuted from "../text/epic.muted";
 
 interface EpicImageUploadProps {
     label?: string;
@@ -25,30 +25,52 @@ const EpicImageUpload = ({
 
     const inputRef = useRef<HTMLInputElement | null>(null);
     const [localPreview, setLocalPreview] = useState<string | null>(preview);
+    const [dragActive, setDragActive] = useState(false);
 
-    const handleSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    // ---- Handle File Selection ----
+    const handleFile = useCallback(
+        async (file: File) => {
+            if (!file) return;
+            if (mode === "standalone") {
+                setLocalPreview(URL.createObjectURL(file));
+            };
+            await onSelect(file);
+        },
+        [mode, onSelect]
+    );
+
+    const handleSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-        if (!file) return;
-
-        // Only generate preview in standalone mode
-        if (mode === "standalone") {
-            setLocalPreview(URL.createObjectURL(file));
-        }
-        await onSelect(file);
+        if (file) handleFile(file);
     };
 
+    // Trigger native picker
     const triggerPicker = () => inputRef.current?.click();
+
+    // ---- Drag & Drop ----
+    const handleDragOver = (e: React.DragEvent) => {
+        e.preventDefault();
+        setDragActive(true);
+    };
+
+    const handleDragLeave = () => setDragActive(false);
+
+    const handleDrop = (e: React.DragEvent) => {
+        e.preventDefault();
+        setDragActive(false);
+        const file = e.dataTransfer.files?.[0];
+        if (file) handleFile(file);
+    };
 
     return (
         <div className={cn("flex flex-col gap-3", className)}>
-
             {mode === "standalone" && (
                 <EpicHeading level={5} className="font-medium">
                     {label}
                 </EpicHeading>
             )}
 
-            {/* Hidden input */}
+            {/* Hidden file input */}
             <input
                 ref={inputRef}
                 type="file"
@@ -57,18 +79,22 @@ const EpicImageUpload = ({
                 onChange={handleSelect}
             />
 
-            {/* Upload box */}
+            {/* Upload Container */}
             <div
                 className={cn(
-                    "w-full overflow-hidden rounded-lg border border-border cursor-pointer",
+                    "w-full overflow-hidden rounded-lg border border-border transition-all cursor-pointer",
+                    dragActive && "border-primary bg-primary/10 scale-[1.01] shadow-md text-foreground",
                     mode === "tile" && "h-full"
                 )}
                 onMouseDown={(e) => {
                     e.preventDefault();
                     triggerPicker();
                 }}
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
             >
-                {/* Standalone → Show preview */}
+                {/* Standalone → show preview */}
                 {mode === "standalone" && localPreview ? (
                     <EpicImage
                         src={localPreview}
@@ -77,10 +103,11 @@ const EpicImageUpload = ({
                         className="transition-all"
                     />
                 ) : (
-                    // Tile mode or no preview
-                    <div className="h-full min-h-40 bg-muted flex flex-col items-center justify-center">
-                        <Upload className="w-8 h-8 text-muted-foreground" />
-                        <p className="text-sm text-muted-foreground mt-1 capitalize">click to upload</p>
+                    <div className="h-full min-h-40 bg-muted flex flex-col items-center justify-center transition-all">
+                        <ImageIcon className="w-8 h-8 text-muted-foreground" />
+                        <EpicMuted className="mt-2 text-center">
+                            Click or drag and drop to upload an image
+                        </EpicMuted>
                     </div>
                 )}
             </div>

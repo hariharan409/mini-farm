@@ -1,6 +1,6 @@
 import EpicCard from "@/components/epic/card/epic.card";
 import EpicHeading from "@/components/epic/text/epic.heading";
-import { WELCOME_ITEMS } from "@/data/welcome.items";
+import { WELCOME_ITEMS } from "@/modules/welcome/data/welcome.items";
 import useAppRouter from "@/hooks/use.app.router";
 import EpicImage from "@/components/epic/image/epic.image";
 import EpicMuted from "@/components/epic/text/epic.muted";
@@ -23,7 +23,7 @@ const Welcome = () => {
                         onClick={() => navigate(item.link)}
                     >
                         <EpicImage src={item.imageUrl} alt={item.title} aspect="square" rounded="lg" />
-                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-3">
+                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/100 to-transparent p-2">
                             <EpicHeading level={5} className="text-white capitalize">{item.title}</EpicHeading>
                             <EpicMuted className="text-white">{item.description}</EpicMuted>
                         </div>

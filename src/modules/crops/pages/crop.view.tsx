@@ -3,11 +3,13 @@ import { useParams } from "react-router-dom";
 import useCropView from "../hooks/use.crop.view";
 import EpicImage from "@/components/epic/image/epic.image";
 import EpicImageUpload from "@/components/epic/image/epic.image.upload";
+import { useEpicLightbox } from "@/hooks/use.epic.lightbox";
 
 
 const CropView = () => {
     const { id } = useParams<{ id: string }>();
     const { crop, uploadImage, fetchCrop } = useCropView(id);
+    const { openLightbox, LightboxUI } = useEpicLightbox();
 
     return (
         <div className="space-y-3">
@@ -15,7 +17,9 @@ const CropView = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {crop?.images?.map((image, index) => (
-                    <EpicImage key={index} src={image} alt={`Crop Image ${index + 1}`} rounded="sm" aspect="square" />
+                    <div onClick={() => openLightbox(crop.images!, index)} key={index} className="cursor-pointer">
+                        <EpicImage src={image} alt={`Crop Image ${index + 1}`} rounded="sm" aspect="square" />
+                    </div>
                 ))}
 
                 <EpicImageUpload
@@ -27,6 +31,8 @@ const CropView = () => {
                         await fetchCrop(id);
                     }}
                 />
+
+                {LightboxUI}
             </div>
         </div>
     )

@@ -21,14 +21,12 @@ const CropAdd = () => {
                         {...register("name", { required: "Crop name is required" })} 
                         error={errors.name?.message} 
                     />
-
                     <EpicInput
                         label="Crop Description" 
                         placeholder="Enter crop description" 
                         {...register("description", { required: "Description is required" })}
                         error={errors.description?.message} 
                     />
-
                     <EpicImageUpload
                         className=" h-64 md:h-80"
                         mode="standalone"
