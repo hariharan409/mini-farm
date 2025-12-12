@@ -19,7 +19,7 @@ const Welcome = () => {
                 <div className="animate-fadeUp">
                     <EpicHeading level={1} className="text-white drop-shadow-lg mb-2">Welcome to MiniFarm 🌱</EpicHeading>
                     <EpicDescription className="text-white/90 max-w-xl mb-6 text-lg">Grow smarter. Track crops, monitor progress, and manage your farming journey beautifully.</EpicDescription>
-                    <EpicButton size="lg" variant="primary" onClick={() => navigate("/quick-access")} className="mt-2">Enter MiniFarm →</EpicButton>
+                    <EpicButton size="lg" variant="danger" onClick={() => navigate("/quick-access")} className="mt-2">Enter MiniFarm →</EpicButton>
                 </div>
             </div>
         </div>

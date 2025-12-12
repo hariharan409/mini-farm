@@ -15,9 +15,9 @@ const CropView = () => {
         <div className="space-y-3">
             <EpicSectionIntro title={crop ? crop.name : "crop view"} description={`Detailed view of the selected crop - ${crop?.id}`} />
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {crop?.images?.map((image, index) => (
-                    <div onClick={() => openLightbox(crop.images!, index)} key={index} className="cursor-pointer">
+                    <div onClick={() => openLightbox(crop.images!, index)} key={index} className="cursor-pointer overflow-hidden">
                         <EpicImage src={image} alt={`Crop Image ${index + 1}`} rounded="sm" aspect="square" />
                     </div>
                 ))}

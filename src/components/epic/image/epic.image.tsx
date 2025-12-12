@@ -42,7 +42,7 @@ const EpicImage = ({
       alt={alt}
       onError={() => setFailed(true)}
       className={cn(
-        "w-full h-full object-cover transition-opacity duration-300",
+        "w-full h-full object-cover transition-opacity duration-300 animate-zoomSlow",
         aspectClasses[aspect],
         roundedClasses[rounded],
         className
