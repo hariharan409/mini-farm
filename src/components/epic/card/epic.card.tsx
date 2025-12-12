@@ -40,8 +40,16 @@ const EpicCard = ({
     full: "rounded-3xl",
   };
 
-  const interactiveClasses =
-    "transition-all duration-200 hover:scale-[1.07] hover:shadow-lg hover:border-brand-300 hover:border-2 cursor-pointer";
+  // -------------------------------
+  // 🚀 DEFAULT MICRO-INTERACTION STYLE
+  // -------------------------------
+  const interactiveCard =
+  "border border-border " +
+  "transition-all duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] " +
+  "hover:scale-[1.04] hover:-translate-y-1 " +
+  "hover:shadow-[0_8px_25px_rgba(0,0,0,0.12)] " +
+  "hover:border-brand-300 hover:shadow-brand-500/30 " +
+  "hover:bg-white/70 backdrop-blur-[2px] cursor-pointer";
 
   return (
     <Card
@@ -50,7 +58,7 @@ const EpicCard = ({
         variantClasses[variant],
         paddingClasses[padding],
         roundedClasses[rounded],
-        interactiveClasses,
+        interactiveCard,
         "border-border",
         className
       )}
