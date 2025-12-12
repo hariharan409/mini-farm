@@ -1,7 +1,7 @@
-import { WelcomeItem } from "@/types/welcome.types";
+import { QuickAccessItem } from "@/modules/quick-access/types/quick.access.type";
 
 
-export const WELCOME_ITEMS: WelcomeItem[] = [
+export const QUICK_ACCESS_ITEMS: QuickAccessItem[] = [
     {
         title: "crop list",
         description: "View and manage your list of crops. Add, edit, or remove crops as needed to keep your monitoring up to date.",

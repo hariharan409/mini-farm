@@ -1,6 +1,6 @@
 
 
-export interface WelcomeItem {
+export interface QuickAccessItem {
     title: string;
     description: string;
     imageUrl: string;

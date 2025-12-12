@@ -11,7 +11,7 @@ const AppHeader = () => {
             "backdrop-blur-md bg-white/10 border-b border-border shadow-sm"
         )}
         >
-            <Link to="/welcome">
+            <Link to="/quick-access">
                 <EpicHeading level={5} className="text-primary">MiniFarm 🌱</EpicHeading>
             </Link>
         </header>
