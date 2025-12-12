@@ -6,6 +6,7 @@ import { store, persistor } from '@/store/store';
 import { BrowserRouter } from 'react-router-dom';
 import { PersistGate } from 'redux-persist/integration/react';
 import AuthBootstrapper from '@/router/auth.bootstrapper';
+import '@/registerSW';
 import '@/index.css';
 import "yet-another-react-lightbox/styles.css";
 
