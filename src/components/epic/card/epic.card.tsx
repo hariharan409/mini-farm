@@ -59,7 +59,6 @@ const EpicCard = ({
         paddingClasses[padding],
         roundedClasses[rounded],
         interactiveCard,
-        "border-border",
         className
       )}
       {...props}
