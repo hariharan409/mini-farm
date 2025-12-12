@@ -6,7 +6,7 @@ const MainLayout = () => {
     <div className="flex flex-col h-screen w-screen text-foreground overflow-hidden">
       <AppHeader />
       <main className="flex-1 overflow-auto p-4">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl h-full mx-auto">
           <Outlet />
         </div>
       </main>

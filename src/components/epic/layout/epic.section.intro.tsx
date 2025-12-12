@@ -10,7 +10,7 @@ interface EpicSectionIntroProps {
 
 const EpicSectionIntro = ({ title, description, children }: EpicSectionIntroProps) => {
     return (
-        <EpicCard variant="flat" padding="lg" rounded="md">
+        <EpicCard variant="flat" padding="lg" rounded="md" className="animate-fadeUp">
             <div className="flex flex-col items-center text-center gap-2">
                 <EpicHeading level={1}>{title}</EpicHeading>
                 {description && (<EpicDescription>{description}</EpicDescription> )}

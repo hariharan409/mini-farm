@@ -87,6 +87,21 @@ export const theme = {
       xl: "1280px",
       "2xl": "1536px",
     },
+
+    keyframes: {
+      zoomSlow: {
+        "0%": { transform: "scale(1)" },
+        "100%": { transform: "scale(1.15)" }
+      },
+      fadeUp: {
+        "0%": { opacity: 0, transform: "translateY(40px)" },
+        "100%": { opacity: 1, transform: "translateY(0)" }
+      }
+    },
+    animation: {
+      zoomSlow: "zoomSlow 20s ease-out infinite alternate",
+      fadeUp: "fadeUp 1s ease-out forwards"
+    }
   },
 };
 
