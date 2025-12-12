@@ -29,7 +29,6 @@ const EpicImageUpload = ({
     const handleSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
-
         // Only generate preview in standalone mode
         if (mode === "standalone") {
             setLocalPreview(URL.createObjectURL(file));
@@ -41,13 +40,11 @@ const EpicImageUpload = ({
 
     return (
         <div className={cn("flex flex-col gap-3", className)}>
-
             {mode === "standalone" && (
                 <EpicHeading level={5} className="font-medium">
                     {label}
                 </EpicHeading>
             )}
-
             {/* Hidden input */}
             <input
                 ref={inputRef}
@@ -56,7 +53,6 @@ const EpicImageUpload = ({
                 className="hidden"
                 onChange={handleSelect}
             />
-
             {/* Upload box */}
             <div
                 className={cn(
